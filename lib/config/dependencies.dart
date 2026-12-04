@@ -39,6 +39,7 @@ import 'package:logging/logging.dart';
 import 'package:provider/provider.dart';
 import 'package:provider/single_child_widget.dart';
 import 'package:result_dart/result_dart.dart';
+import 'package:talker_dio_logger/talker_dio_logger.dart';
 
 class AuthInterceptor extends Interceptor {
   AuthInterceptor({
@@ -182,6 +183,22 @@ List<SingleChildWidget> get providers {
           options: baseOptions,
           clientFactory: (options) {
             final client = Dio(options);
+            // HTTP logging: responses only — request lines are suppressed.
+            // /Auth/ responses are filtered too (they carry tokens).
+            client.interceptors.add(
+              TalkerDioLogger(
+                settings: TalkerDioLoggerSettings(
+                  requestFilter: (_) => false,
+                  responseFilter: (response) =>
+                      !response.requestOptions.uri.path.contains('/Auth/'),
+                  printRequestData: false,
+                  printRequestHeaders: false,
+                  printRequestExtra: false,
+                  printResponseData: true,
+                  printResponseHeaders: false,
+                ),
+              ),
+            );
             authInterceptor = AuthInterceptor(
               storage: context.read<SecureStorageService>(),
               options: baseOptions,

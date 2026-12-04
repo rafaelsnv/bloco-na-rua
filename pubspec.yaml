@@ -39,6 +39,7 @@ dependencies:
   marionette_logging: ^0.7.0
   app_links: ^7.2.2
   url_launcher: ^6.3.3
+  talker_dio_logger: ^5.2.0
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -59,3 +60,5 @@ flutter:
   assets:
     - .env
     - assets/logo/
+    - assets/g-logo.png
+    - assets/fonts/
