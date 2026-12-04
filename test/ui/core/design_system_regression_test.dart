@@ -857,7 +857,7 @@ void main() {
   // =========================================================================
   group("H9 — the accent button's label ink passes WCAG AA", () {
     testWidgets(
-      "H9: the enabled accent label is near-black on the orange fill",
+      "H9: the enabled accent label is near-white on the darkened fill",
       (tester) async {
         // Arrange / Act
         await tester.pumpWidget(
@@ -872,19 +872,20 @@ void main() {
           ),
         );
 
-        // Assert — the ink is the near-black token, not white.
+        // Assert — the ink is the near-white `textPrimaryDark` token.
         final ink = _labelInk(tester, "Entrar");
-        expect(ink, AppColors.textPrimary);
+        expect(ink, AppColors.textPrimaryDark);
 
-        // Assert — the label (16–18px, so AA needs 4.5:1) clears the bar.
-        // #1C1917 on #D97706 ≈ 5.44:1. The old white ink was #FFFFFF on
-        // #D97706 ≈ 3.19:1 — a AA failure on the primary CTA.
+        // Assert — WCAG relative-luminance contrast of the new ink on the
+        // darkened accent fill: #FAFAF9 on #B45309 ≈ 4.81:1, which passes
+        // WCAG AA (4.5:1) for the 16–18px label.
         final ratio = _contrastRatio(ink, AppColors.accent);
         expect(ratio, greaterThanOrEqualTo(4.5));
+        expect(ratio, closeTo(4.81, 0.01));
       },
     );
 
-    testWidgets("H9: the enabled accent label is near-black in dark mode too", (
+    testWidgets("H9: the enabled accent label is near-white in dark mode too", (
       tester,
     ) async {
       // Arrange / Act
@@ -901,14 +902,13 @@ void main() {
         ),
       );
 
-      // Assert — same near-black ink on the lighter dark-mode fill.
-      // #1C1917 on #FBBF24 ≈ 9.53:1.
+      // Assert — same `textPrimaryDark` ink on the darkened dark-mode fill:
+      // #FAFAF9 on #B45309 ≈ 4.81:1, which passes WCAG AA (4.5:1).
       final ink = _labelInk(tester, "Entrar");
-      expect(ink, AppColors.textPrimary);
-      expect(
-        _contrastRatio(ink, AppColors.accentLight),
-        greaterThanOrEqualTo(4.5),
-      );
+      expect(ink, AppColors.textPrimaryDark);
+      final ratio = _contrastRatio(ink, AppColors.accentLight);
+      expect(ratio, greaterThanOrEqualTo(4.5));
+      expect(ratio, closeTo(4.81, 0.01));
     });
   });
 

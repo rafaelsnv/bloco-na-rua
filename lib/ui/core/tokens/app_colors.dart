@@ -28,8 +28,10 @@ class AppColors {
   static const Color secondaryContainerInkDark = Color(0xFFFBCFE8);
 
   // Group 3 — Accent / CTA (Gold)
-  static const Color accent = Color(0xFFD97706);
-  static const Color accentLight = Color(0xFFFBBF24);
+  // H9: darkened from #D97706/#FBBF24 so the near-white ink
+  // (#FAFAF9) clears WCAG AA in both modes: #FAFAF9 on #B45309 ≈ 4.81:1.
+  static const Color accent = Color(0xFFB45309);
+  static const Color accentLight = Color(0xFFB45309);
   static const Color accentDark = Color(0xFF7C2D12);
 
   // Group 4 — Tertiary (Cyan)

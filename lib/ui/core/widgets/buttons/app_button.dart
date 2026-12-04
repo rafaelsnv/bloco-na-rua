@@ -89,14 +89,13 @@ class AppButton extends StatelessWidget {
         // the widget used to override it back to magenta.
         return colorScheme.primary;
       case AppButtonVariant.accent:
-        // Enabled: near-black ink on the orange fill, in BOTH modes.
-        // Light: #1C1917 on #D97706 = 5.44:1. Dark: #1C1917 on #FBBF24 =
-        // 9.53:1. Both pass WCAG AA (4.5:1) for the 16–18px label. The old
-        // white ink (#FFFFFF on #D97706) was only 3.19:1 — a AA failure on
-        // the app's primary CTA.
+        // Enabled: near-white ink on the darkened accent fill, in BOTH modes.
+        // The fill is #B45309 and #FAFAF9 on it ≈ 4.81:1, which passes WCAG
+        // AA (4.5:1) for the 16–18px label. The fill was darkened from
+        // #D97706/#FBBF24 because the white ink only reached 3.05:1/1.60:1.
         // The disabled ink is resolved from the disabled fill instead, see
         // [_contentColor].
-        return AppColors.textPrimary;
+        return AppColors.textPrimaryDark;
       case AppButtonVariant.tertiary:
         return colorScheme.onSurface;
       case AppButtonVariant.ghost:

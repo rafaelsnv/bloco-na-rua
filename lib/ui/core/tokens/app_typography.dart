@@ -117,11 +117,11 @@ class AppTypography {
     height: 16 / 12,
   );
 
-  /// DM Sans w500, 11px, lineHeight 16/11, letterSpacing 0.5
+  /// DM Sans w500, 12px, lineHeight 16/12, letterSpacing 0.5
   static TextStyle get labelSmall => GoogleFonts.dmSans(
-    fontSize: 11,
+    fontSize: 12,
     fontWeight: FontWeight.w500,
     letterSpacing: 0.5,
-    height: 16 / 11,
+    height: 16 / 12,
   );
 }
