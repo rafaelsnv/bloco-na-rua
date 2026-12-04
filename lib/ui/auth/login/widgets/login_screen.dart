@@ -262,7 +262,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                 label: l10n.loginEnterButton,
                                 onPressed: _submit,
                                 isFullWidth: true,
-                                variant: AppButtonVariant.accent,
+                                variant: AppButtonVariant.primary,
                               );
                             },
                           ),
@@ -273,18 +273,23 @@ class _LoginScreenState extends State<LoginScreen> {
 
                   const SizedBox(height: Spacing.space_md),
 
-                  BlocBuilder<AuthCubit, AuthState>(
-                    builder: (context, state) => AppButton(
-                      label: l10n.loginGoogleButton,
-                      icon: const Icon(Icons.login_rounded),
-                      onPressed: state is AuthLoading
-                          ? null
-                          : () => context.read<AuthCubit>().googleSignIn(),
-                      isLoading: state is AuthLoading,
-                      isFullWidth: true,
-                      variant: AppButtonVariant.secondary,
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: Spacing.space_sm),
+                    child: BlocBuilder<AuthCubit, AuthState>(
+                      builder: (context, state) => AppButton(
+                        label: l10n.loginGoogleButton,
+                        icon: Image.asset('assets/g-logo.png', width: 24),
+                        onPressed: state is AuthLoading
+                            ? null
+                            : () => context.read<AuthCubit>().googleSignIn(),
+                        isLoading: state is AuthLoading,
+                        isFullWidth: true,
+                        variant: AppButtonVariant.secondary,
+                      ),
                     ),
                   ),
+
+                  const SizedBox(height: Spacing.space_md),
 
                   // Forgot password link
                   TextButton(
@@ -293,7 +298,6 @@ class _LoginScreenState extends State<LoginScreen> {
                       l10n.loginForgotPassword,
                       style: AppTypography.bodyLarge.copyWith(
                         color: colors.primary,
-                        decoration: TextDecoration.underline,
                       ),
                     ),
                   ),
@@ -307,7 +311,6 @@ class _LoginScreenState extends State<LoginScreen> {
                       l10n.loginRegisterLink,
                       style: AppTypography.bodyLarge.copyWith(
                         color: colors.primary,
-                        decoration: TextDecoration.underline,
                       ),
                     ),
                   ),

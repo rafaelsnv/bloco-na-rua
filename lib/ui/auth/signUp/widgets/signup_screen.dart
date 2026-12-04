@@ -306,7 +306,6 @@ class _SignUpScreenState extends State<SignUpScreen> {
                         textAlign: TextAlign.center,
                         style: AppTypography.bodyLarge.copyWith(
                           color: colors.primary,
-                          decoration: TextDecoration.underline,
                         ),
                       ),
                     ),
