@@ -106,28 +106,10 @@ class AuthApiClient {
   /// Full challenge endpoint for the browser/deep-link OAuth flow.
   String googleChallengeUrl() => _absoluteUrl('$_basePath/google/challenge');
 
-  AsyncResult<LoginResponse> googleComplete() async {
-    try {
-      final response = await baseApiClient.client.get(
-        '$_basePath/google/complete',
-      );
-      if (response.statusCode != 200) {
-        return Failure(baseApiClient.formatError(response));
-      }
-      // ponytail: /complete 200 body is undocumented in swagger; parsed as LoginResponse.
-      // Contract confirmed (backend AuthController.cs): /complete is session-bound —
-      // it requires the single-use HttpOnly bnr_google_state cookie created by
-      // /challenge (10-min expiry, one-time replay), so forged callbacks get 401.
-      // Caveat: the cookie binds the device's browser, not this app instance — within
-      // the window anything sharing the browser cookie jar could complete the flow.
-      // RFC 8252 tradeoff; per-instance state nonce only if needed later.
-      return Success(_loginResponse(response.data));
-    } on DioException catch (error) {
-      return Failure(ApiError.fromDioException(error));
-    } catch (error) {
-      return Failure(_unexpected(error));
-    }
-  }
+  // googleComplete() removed: /complete responds 302 to br.com.bloconarua.app://auth/callback
+  // with tokens in the URL fragment, delivered to the browser only. The app never
+  // calls it — it parses tokens from the deep link instead (GoogleSignInService).
+  // See docs/backend-google-complete-redirect.md.
 
   // Password reset remains intentionally stubbed; no backend endpoint exists.
   AsyncResult<void> resetPassword(String email) async => Failure(

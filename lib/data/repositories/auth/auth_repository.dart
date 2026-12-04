@@ -390,19 +390,6 @@ class AuthRepository implements IAuthRepository {
     return _storeLoginResponse(response);
   }
 
-  @override
-  AsyncResult<LoginResponse> googleCompleteAsync() async {
-    final result = await _authApiClient.googleComplete();
-    if (result.isError()) {
-      return result;
-    }
-    final response = result.getOrNull();
-    if (response == null) {
-      return Failure(Exception("Google completion response is null"));
-    }
-    return _storeLoginResponse(response);
-  }
-
   Future<Result<LoginResponse>> _storeLoginResponse(
     LoginResponse response,
   ) async {
@@ -412,7 +399,13 @@ class AuthRepository implements IAuthRepository {
     if (response.refreshToken == null || response.refreshToken!.isEmpty) {
       return Failure(Exception("Login response is missing refresh token"));
     }
-    final uuidResult = await _secureStorageService.saveUuid(response.userId);
+    // Google's fragment redirect carries no userId; decode it from the
+    // JWT `sub` claim. The backend issues `sub` = member UUID.
+    final userId = response.userId;
+    final uuidResult = await _secureStorageService.saveUuid(userId);
+    if (userId == null || userId.isEmpty) {
+      return Failure(Exception("Login response is missing userId"));
+    }
     final tokenResult = await _secureStorageService.saveToken(
       response.accessToken,
     );

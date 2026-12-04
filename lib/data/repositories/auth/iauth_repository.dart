@@ -49,8 +49,5 @@ abstract interface class IAuthRepository {
   /// Launches and completes the Google OAuth browser flow.
   AsyncResult<LoginResponse> signInWithGoogleAsync();
 
-  /// Completes a Google OAuth flow after the callback has been received.
-  AsyncResult<LoginResponse> googleCompleteAsync();
-
   String? get googleChallengeUrl;
 }
