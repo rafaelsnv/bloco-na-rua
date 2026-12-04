@@ -188,10 +188,13 @@ List<SingleChildWidget> get providers {
             client.interceptors.add(
               TalkerDioLogger(
                 settings: TalkerDioLoggerSettings(
-                  requestFilter: (_) => false,
+                  requestFilter: (request) =>
+                      !request.uri.path.contains('/Auth/') &&
+                      request.data != null &&
+                      request.data.toString().isNotEmpty,
                   responseFilter: (response) =>
                       !response.requestOptions.uri.path.contains('/Auth/'),
-                  printRequestData: false,
+                  printRequestData: true,
                   printRequestHeaders: false,
                   printRequestExtra: false,
                   printResponseData: true,
