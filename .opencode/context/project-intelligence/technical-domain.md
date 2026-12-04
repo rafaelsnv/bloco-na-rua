@@ -17,7 +17,7 @@
 | State Management | flutter_bloc + Cubit | 9.1.1 | Predictable state, testable |
 | HTTP Client | Dio | 5.9.0 | Interceptors, timeouts |
 | Auth client | REST API (/api/v1/Auth/*) | dio-backed AuthApiClient, tokens in flutter_secure_storage |
-| OAuth browser | url_launcher + app_links | External-browser Google OAuth (RFC 8252), deep link blocnatarua://auth/callback |
+| OAuth browser | url_launcher + app_links | External-browser Google OAuth (RFC 8252), in-app browser tab, deep link br.com.bloconarua.app://auth/callback |
 | Routing | GoRouter | 18.0.2 | Declarative, deep linking |
 | Dependency Injection | Provider | 6.1.5+1 | Simple, effective |
 | Code Generation | Freezed, JSON Serializable | 4.0.1 / 6.7.1 | Immutable data classes |

@@ -29,7 +29,7 @@
 - `Radii.outlineWidth = 1.5`
 - `AppIconTile` is the only icon-tile widget
 - `AppStateView` backs `AppEmpty`/`AppError`; `AppSpinner` backs all spinners
-- Accent variant ink = `AppColors.textPrimary` in both modes
+- Accent variant ink = `AppColors.textPrimaryDark` (near-white) on the darkened accent fill (`#B45309`) in both modes — `#FAFAF9` on `#B45309` ≈ 4.81:1 (AA)
 - Disabled filled-button ink derived from its fill via `inkFor` (fixed a real 2.0:1 failure)
 - `Color(0x` literals only in `app_colors.dart`
 - No relative imports (`import '..`) anywhere in `lib/ui/`

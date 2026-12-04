@@ -15,7 +15,7 @@ No app change is needed. The cookie binds the browser/device, not the app instan
 
 1. App opens the external browser (RFC 8252: no webviews) at `GET /api/v1/Auth/google/challenge`.
 2. User consents in the browser; Google redirects back to the backend at `GET /api/v1/Auth/google/complete`.
-3. In parallel, the app listens for the deep link `blocnatarua://auth/callback` (Android intent-filter; iOS/Windows not yet registered — they fall back to polling). When the link fires, the app calls `/complete` itself and parses the response as `LoginResponse`.
+3. In parallel, the app listens for the deep link `br.com.bloconarua.app://auth/callback` (Android intent-filter; iOS/Windows not yet registered — they fall back to polling). When the link fires, the app calls `/complete` itself and parses the response as `LoginResponse`.
 
 ## Related notes
 

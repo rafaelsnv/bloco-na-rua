@@ -1,9 +1,9 @@
-<!-- Context: project-intelligence/navigation | Priority: critical | Version: 1.5 | Updated: 2026-11-19 -->
+<!-- Context: project-intelligence/navigation | Priority: critical | Version: 1.6 | Updated: 2026-11-27 -->
 
 # Project Intelligence Navigation
 
 **Purpose**: Quick overview of available project intelligence files.
-**Last Updated**: 2026-11-19
+**Last Updated**: 2026-11-27
 
 ## Quick Routes
 
@@ -21,7 +21,7 @@
 | Components | [technical-component-pattern.md](./technical-component-pattern.md) | State/Cubit/Screen patterns | high |
 | Design System | [lookup/design-tokens.md](./lookup/design-tokens.md) | "Fireworks on Velvet" token map + invariants | high |
 | Localization | [concepts/localization.md](./concepts/localization.md) | ARB/i18n pattern, markers, date helpers | high |
-| Auth/OAuth | [concepts/auth-oauth.md](./concepts/auth-oauth.md) | Google OAuth external-browser flow, deep link, cookie binding | high |
+| Auth/OAuth | [concepts/auth-oauth.md](./concepts/auth-oauth.md) | Google OAuth external-browser flow, deep-link fragment tokens | high |
 
 ## Examples (project-intelligence/examples/)
 

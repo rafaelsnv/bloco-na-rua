@@ -144,7 +144,7 @@ Fewer tokens = fewer wrong choices; ≥3:1 is the WCAG 1.4.11 requirement.
 Auth moved from Supabase (Backend-as-a-Service) to the project's own REST API (`BlocoNaRua.Restful`), requiring a full client-side auth migration.
 
 ### Decision
-Auth now goes through `/api/v1/Auth/*` via a dio-backed `AuthApiClient` with tokens in `flutter_secure_storage`. Verify-email screen removed; password reset stubbed. Google OAuth via external browser + deep link (RFC 8252, `blocnatarua://auth/callback`) with 60s polling fallback. OAuth callback binding confirmed session-bound via the single-use HttpOnly `bnr_google_state` cookie. Supabase fully removed from the app.
+Auth now goes through `/api/v1/Auth/*` via a dio-backed `AuthApiClient` with tokens in `flutter_secure_storage`. Verify-email screen removed; password reset stubbed. Google OAuth via external browser (in-app browser tab per RFC 8252 §6) + deep link (RFC 8252, `br.com.bloconarua.app://auth/callback` — reverse-DNS scheme, renamed from `blocnatarua` on 2026-11-27), tokens delivered in the redirect fragment (polling fallback removed 2026-11-27). OAuth callback binding confirmed session-bound via the single-use HttpOnly `bnr_google_state` cookie. Supabase fully removed from the app.
 
 ### Rationale
 Single backend owns auth and domain data; removes third-party BaaS dependency and its pricing/coupling. RFC 8252 external-browser flow avoids webview security pitfalls.
