@@ -169,7 +169,7 @@ class _MeetingDetailsScreenState extends State<MeetingDetailsScreen> {
                       AppButton(
                         key: const Key("button_confirm_presence"),
                         label: l10n.meetingsConfirmPresence,
-                        variant: AppButtonVariant.accent,
+                        variant: AppButtonVariant.primary,
                         size: AppButtonSizeMetrics.sm,
                         isFullWidth: true,
                         icon: const Icon(Icons.check_rounded),
@@ -282,16 +282,15 @@ class _MeetingInfoCard extends StatelessWidget {
     }
   }
 
-  Color get _statusColor {
-    if (meetingDateTime == null) return AppColors.accent;
+  Color _statusColor(BuildContext context) {
     final now = DateTime.now();
-    if (meetingDateTime!.isBefore(now)) {
-      return AppColors.successContainerLight;
-    } else if (meetingDateTime!.isBefore(now.add(const Duration(hours: 1)))) {
-      return AppColors.warning;
-    } else {
-      return AppColors.accent;
+    if (meetingDateTime != null && meetingDateTime!.isBefore(now)) {
+      // AppChip's filled variant derives readable ink from this mint container.
+      return Theme.of(context).colorScheme.secondaryContainer;
     }
+    // Warning is the shared amber treatment for soon, upcoming, and unknown
+    // dates; it replaces the previous accent/cherry treatment.
+    return AppColors.warning;
   }
 
   @override
@@ -340,7 +339,7 @@ class _MeetingInfoCard extends StatelessWidget {
               AppChip(
                 label: _statusLabel(context),
                 variant: ChipVariant.filled,
-                color: _statusColor,
+                color: _statusColor(context),
               ),
             ],
           ),
