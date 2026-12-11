@@ -1,9 +1,9 @@
-<!-- Context: project-intelligence/navigation | Priority: critical | Version: 1.6 | Updated: 2026-11-27 -->
+<!-- Context: project-intelligence/navigation | Priority: critical | Version: 1.7 | Updated: 2026-12-04 -->
 
 # Project Intelligence Navigation
 
 **Purpose**: Quick overview of available project intelligence files.
-**Last Updated**: 2026-11-27
+**Last Updated**: 2026-12-04
 
 ## Quick Routes
 
@@ -19,7 +19,7 @@
 | Naming | [technical-naming.md](./technical-naming.md) | File/class/member naming conventions | high |
 | API | [technical-api-pattern.md](./technical-api-pattern.md) | API client patterns | high |
 | Components | [technical-component-pattern.md](./technical-component-pattern.md) | State/Cubit/Screen patterns | high |
-| Design System | [lookup/design-tokens.md](./lookup/design-tokens.md) | "Fireworks on Velvet" token map + invariants | high |
+| Design System | [lookup/design-tokens.md](./lookup/design-tokens.md) | "Gelatina" token map + invariants | high |
 | Localization | [concepts/localization.md](./concepts/localization.md) | ARB/i18n pattern, markers, date helpers | high |
 | Auth/OAuth | [concepts/auth-oauth.md](./concepts/auth-oauth.md) | Google OAuth external-browser flow, deep-link fragment tokens | high |
 
@@ -40,7 +40,7 @@
 **Architecture**: Clean Architecture (data/domain/ui layers)
 **API**: Dio + result_dart (Success/Failure monad)
 **Routing**: GoRouter with StatefulShellRoute.indexedStack
-**Design**: "Fireworks on Velvet" theme (Violet #7C3AED primary)
+**Design**: "Gelatina" theme (Fuchsia #C026D3 primary)
 **Domain**: Carnival block management (Bloco na Rua)
 
 ## Getting Started
