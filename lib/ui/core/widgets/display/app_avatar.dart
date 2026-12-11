@@ -25,14 +25,14 @@ enum AvatarShape { circle, square, roundedSquare }
 /// by name hash.
 ///
 /// Every fill is paired with an ink that clears WCAG AA (4.5:1) on it: white
-/// on the deep violet, gold and magenta, near-black on the brighter green
-/// and cyan.
+/// on the deep tangerine, cherry and confetti pink, near-black on the brighter
+/// green and cyan.
 const List<(Color, Color)> _avatarPalette = [
-  (AppColors.primary, AppColors.textOnPrimary), // #7C3AED
-  (AppColors.accent, AppColors.textOnPrimary), // #B45309
+  (AppColors.primary, AppColors.textOnPrimary), // #C2410C
+  (AppColors.accent, AppColors.textOnPrimary), // #E11D48
   (AppColors.success, AppColors.textPrimary), // #16A34A
   (AppColors.info, AppColors.textPrimary), // #0EA5E9
-  (AppColors.secondary, AppColors.textOnPrimary), // #E11D74
+  (AppColors.secondary, AppColors.textOnPrimary), // #DB2777
 ];
 
 /// Returns the initials text for a given [name].

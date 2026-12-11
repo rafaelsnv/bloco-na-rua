@@ -182,10 +182,11 @@ class AppChip extends StatelessWidget {
       return isDark ? colorScheme.secondary : colorScheme.onSecondaryContainer;
     }
     if (color == AppColors.accent || color == AppColors.warning) {
-      // The dark-mode soft amber text uses the light `warning` gold, not
-      // `accentLight`: the latter is now the darkened accent fill (#B45309)
-      // and would be unreadable on the dark tinted chip background. #F59E0B
-      // clears AA (~4.7:1) on the 20% amber tint over the dark surface.
+      // Shared accent/warning branch: accent is now cherry (#E11D48),
+      // warning stays amber. In dark mode both use the light `warning` amber
+      // (accentLight is the dark cherry fill #E11D48, unreadable on the dark
+      // tint); in light mode both use accentDark (#881337 cherry). Logic kept
+      // as-is; the amber wording on the warning half is now approximate.
       return isDark ? AppColors.warning : AppColors.accentDark;
     }
     if (color == AppColors.tertiary) {

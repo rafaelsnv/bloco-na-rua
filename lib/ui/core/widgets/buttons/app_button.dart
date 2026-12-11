@@ -10,7 +10,7 @@ import "package:flutter/material.dart";
 
 /// Button variant taxonomy.
 enum AppButtonVariant {
-  /// Brand primary violet fill — main call-to-action.
+  /// Brand primary tangerine fill — main call-to-action.
   primary,
 
   /// Brand secondary rose outline — secondary actions.
@@ -89,13 +89,14 @@ class AppButton extends StatelessWidget {
         // the widget used to override it back to magenta.
         return colorScheme.primary;
       case AppButtonVariant.accent:
-        // Enabled: near-white ink on the darkened accent fill, in BOTH modes.
-        // The fill is #B45309 and #FAFAF9 on it ≈ 4.81:1, which passes WCAG
-        // AA (4.5:1) for the 16–18px label. The fill was darkened from
-        // #D97706/#FBBF24 because the white ink only reached 3.05:1/1.60:1.
-        // The disabled ink is resolved from the disabled fill instead, see
-        // [_contentColor].
-        return AppColors.textPrimaryDark;
+        // Enabled: white ink on the cherry accent fill, in BOTH modes.
+        // The fill is #E11D48 and #FFFFFF on it ≈ 4.70:1, which passes WCAG
+        // AA (4.5:1) for the 16–18px label. Pure white is required here: the
+        // near-white #FBF5F9 only reaches ≈4.37:1 on cherry and would miss AA.
+        // The fill was darkened from #D97706/#FBBF24 because the white ink
+        // only reached 3.05:1/1.60:1. The disabled ink is resolved from the
+        // disabled fill instead, see [_contentColor].
+        return AppColors.textOnPrimary;
       case AppButtonVariant.tertiary:
         return colorScheme.onSurface;
       case AppButtonVariant.ghost:

@@ -94,7 +94,7 @@ class AppTheme {
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
-          // D5: violet ink + border; magenta is reserved for decorative fills.
+          // D5: tangerine ink + border; confetti pink is reserved for decorative fills.
           foregroundColor: lightColorScheme.primary,
           side: BorderSide(
             color: lightColorScheme.primary,
@@ -395,7 +395,7 @@ class AppTheme {
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
-          // D5: violet ink + border; magenta is reserved for decorative fills.
+          // D5: tangerine ink + border; confetti pink is reserved for decorative fills.
           foregroundColor: darkColorScheme.primary,
           side: BorderSide(
             color: darkColorScheme.primary,

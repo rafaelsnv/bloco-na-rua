@@ -60,11 +60,11 @@ class Radii {
   /// BorderRadius.circular(full) — circular/pill all corners.
   static final BorderRadius radiusFull = BorderRadius.circular(full);
 
-  /// Buttons: 8px all corners.
-  static final BorderRadius button = radiusSm;
+  /// Buttons: 12px all corners.
+  static final BorderRadius button = radiusMd;
 
-  /// Cards: 12px all corners.
-  static final BorderRadius card = radiusMd;
+  /// Cards: 16px all corners.
+  static final BorderRadius card = radiusLg;
 
   /// Inputs: 12px all corners (matches mockup's rounded-xl).
   static final BorderRadius input = radiusMd;
@@ -75,13 +75,13 @@ class Radii {
   /// Avatars: circular/pill shape.
   static final BorderRadius avatar = radiusFull;
 
-  /// Primary, secondary, tertiary, ghost buttons: 8px all corners.
-  static final BorderRadius buttonPrimary = radiusSm;
+  /// Primary, secondary, tertiary, ghost buttons: 12px all corners.
+  static final BorderRadius buttonPrimary = radiusMd;
 
-  /// Accent button: 12px all corners (slightly more rounded).
+  /// Accent button: 12px all corners.
   static final BorderRadius buttonAccent = radiusMd;
 
-  /// Chip: pill shape — uses full radius for festive Carnaval look.
+  /// Chip: pill shape — uses full radius for confetti Carnaval look.
   static final BorderRadius chip = radiusFull;
 
   /// Modals: 16px all corners.
