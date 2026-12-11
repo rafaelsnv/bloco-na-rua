@@ -189,9 +189,11 @@ GoRouter router(
               pageBuilder: (context, state) => _buildPageWithSlideTransition(
                 context: context,
                 state: state,
-                child: BlocProvider(
-                  create: (context) =>
-                      context.read<ProfileCubit>()..loadProfile(),
+                child: BlocProvider<ProfileCubit>.value(
+                  // .value (not create): ProfileCubit is an app-scoped
+                  // singleton; a create-based BlocProvider would close it on
+                  // dispose, breaking the next visit to /profile.
+                  value: context.read<ProfileCubit>()..loadProfile(),
                   child: const ProfileScreen(),
                 ),
               ),
