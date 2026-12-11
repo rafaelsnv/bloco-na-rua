@@ -57,6 +57,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get loginEmailLabel => 'Email';
 
   @override
+  String get loginRecoveryEmailTitle => 'Enter your email';
+
+  @override
+  String get loginRecoveryEmailMessage =>
+      'Enter your account email so we can send the recovery link';
+
+  @override
   String get loginEmailRequired => 'Please enter an email';
 
   @override

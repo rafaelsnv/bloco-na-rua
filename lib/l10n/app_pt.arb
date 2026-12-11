@@ -64,6 +64,14 @@
   "@loginEmailLabel": {
     "description": "Login e-mail field label"
   },
+  "loginRecoveryEmailTitle": "Informe seu e-mail",
+  "@loginRecoveryEmailTitle": {
+    "description": "Title of the e-mail prompt for password recovery"
+  },
+  "loginRecoveryEmailMessage": "Para enviarmos o link de recuperação, informe o e-mail da sua conta",
+  "@loginRecoveryEmailMessage": {
+    "description": "Helper text in the password recovery e-mail prompt"
+  },
   "loginEmailRequired": "Por favor, insira um e-mail",
   "@loginEmailRequired": {
     "description": "Validation error when the login e-mail field is empty"
@@ -824,11 +832,11 @@
   "@meetingsConfirmPresence": {
     "description": "Button that confirms the presence of the current user"
   },
-  "meetingsStatusUpcoming": "Próxima",
+  "meetingsStatusUpcoming": "Próximo",
   "@meetingsStatusUpcoming": {
     "description": "Status chip of an upcoming meeting"
   },
-  "meetingsStatusDone": "Realizada",
+  "meetingsStatusDone": "Realizado",
   "@meetingsStatusDone": {
     "description": "Status chip of a meeting that already happened"
   },

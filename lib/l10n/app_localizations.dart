@@ -194,6 +194,18 @@ abstract class AppLocalizations {
   /// **'Email'**
   String get loginEmailLabel;
 
+  /// Title of the e-mail prompt for password recovery
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your email'**
+  String get loginRecoveryEmailTitle;
+
+  /// Helper text in the password recovery e-mail prompt
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your account email so we can send the recovery link'**
+  String get loginRecoveryEmailMessage;
+
   /// Validation error when the login e-mail field is empty
   ///
   /// In en, this message translates to:

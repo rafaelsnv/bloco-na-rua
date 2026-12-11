@@ -59,6 +59,13 @@ class AppLocalizationsPt extends AppLocalizations {
   String get loginEmailLabel => 'E-mail';
 
   @override
+  String get loginRecoveryEmailTitle => 'Informe seu e-mail';
+
+  @override
+  String get loginRecoveryEmailMessage =>
+      'Para enviarmos o link de recuperação, informe o e-mail da sua conta';
+
+  @override
   String get loginEmailRequired => 'Por favor, insira um e-mail';
 
   @override
@@ -621,10 +628,10 @@ class AppLocalizationsPt extends AppLocalizations {
   String get meetingsConfirmPresence => 'Confirmar Presença';
 
   @override
-  String get meetingsStatusUpcoming => 'Próxima';
+  String get meetingsStatusUpcoming => 'Próximo';
 
   @override
-  String get meetingsStatusDone => 'Realizada';
+  String get meetingsStatusDone => 'Realizado';
 
   @override
   String get meetingsStatusSoon => 'Em breve';

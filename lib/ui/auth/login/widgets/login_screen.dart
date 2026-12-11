@@ -102,14 +102,29 @@ class _LoginScreenState extends State<LoginScreen> {
 
   Future<void> _handleForgotPassword(BuildContext context) async {
     final l10n = AppLocalizations.of(context)!;
-    final email = _email.text.trim();
-    if (email.isEmpty) {
-      AppSnackbar.error(context, message: l10n.loginEmailRequired);
-      return;
-    }
+    var email = _email.text.trim();
     if (!_isValidEmail(email)) {
-      AppSnackbar.error(context, message: l10n.loginEmailInvalid);
-      return;
+      final promptedEmail = await AppDialog.prompt(
+        context,
+        title: l10n.loginRecoveryEmailTitle,
+        message: l10n.loginRecoveryEmailMessage,
+        initialValue: email,
+        label: l10n.loginEmailLabel,
+        confirmLabel: l10n.loginSendButton,
+        cancelLabel: l10n.loginCancel,
+        validator: (value) => _emailValidator(value, l10n),
+      );
+      if (!context.mounted || promptedEmail == null) return;
+      email = promptedEmail.trim();
+      if (!_isValidEmail(email)) {
+        AppSnackbar.error(
+          context,
+          message: email.isEmpty
+              ? l10n.loginEmailRequired
+              : l10n.loginEmailInvalid,
+        );
+        return;
+      }
     }
 
     final confirmed = await AppDialog.confirm(
@@ -254,11 +269,11 @@ class _LoginScreenState extends State<LoginScreen> {
                                   label: l10n.loginEnterButton,
                                   isLoading: true,
                                   isFullWidth: true,
-                                  variant: AppButtonVariant.accent,
-                                );
-                              }
+                                   variant: AppButtonVariant.primary,
+                                 );
+                               }
 
-                              return AppButton(
+                               return AppButton(
                                 label: l10n.loginEnterButton,
                                 onPressed: _submit,
                                 isFullWidth: true,
