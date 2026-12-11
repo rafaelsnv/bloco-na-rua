@@ -23,7 +23,7 @@ Future<void> main() async {
     WidgetsFlutterBinding.ensureInitialized();
   }
 
-  // Sora + DM Sans are bundled under assets/fonts/, so disable runtime HTTP
+  // Bricolage Grotesque + DM Sans are bundled under assets/fonts/, so disable runtime HTTP
   // fetching to guarantee an offline first paint (no fonts.gstatic.com call).
   GoogleFonts.config.allowRuntimeFetching = false;
 
