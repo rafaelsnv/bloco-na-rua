@@ -872,16 +872,16 @@ void main() {
           ),
         );
 
-        // Assert — the ink is the near-white `textPrimaryDark` token.
+        // Assert — the ink is the pure-white `textOnPrimary` token (near-white
+        // #FBF5F9 only reaches ≈4.37:1 on cherry and misses AA).
         final ink = _labelInk(tester, "Entrar");
-        expect(ink, AppColors.textPrimaryDark);
+        expect(ink, AppColors.textOnPrimary);
 
-        // Assert — WCAG relative-luminance contrast of the new ink on the
-        // darkened accent fill: #FAFAF9 on #B45309 ≈ 4.81:1, which passes
-        // WCAG AA (4.5:1) for the 16–18px label.
+        // Assert — WCAG relative-luminance contrast of the white ink on the
+        // cherry accent fill: #FFFFFF on #E11D48 ≈ 4.70:1.
         final ratio = _contrastRatio(ink, AppColors.accent);
         expect(ratio, greaterThanOrEqualTo(4.5));
-        expect(ratio, closeTo(4.81, 0.01));
+        expect(ratio, closeTo(4.70, 0.01));
       },
     );
 
@@ -902,13 +902,13 @@ void main() {
         ),
       );
 
-      // Assert — same `textPrimaryDark` ink on the darkened dark-mode fill:
-      // #FAFAF9 on #B45309 ≈ 4.81:1, which passes WCAG AA (4.5:1).
+      // Assert — same pure-white `textOnPrimary` ink on the cherry dark-mode
+      // fill: #FFFFFF on #E11D48 ≈ 4.70:1.
       final ink = _labelInk(tester, "Entrar");
-      expect(ink, AppColors.textPrimaryDark);
+      expect(ink, AppColors.textOnPrimary);
       final ratio = _contrastRatio(ink, AppColors.accentLight);
       expect(ratio, greaterThanOrEqualTo(4.5));
-      expect(ratio, closeTo(4.81, 0.01));
+      expect(ratio, closeTo(4.70, 0.01));
     });
   });
 
@@ -1176,12 +1176,13 @@ void main() {
   // =========================================================================
   group("H8 — outline tokens meet 3:1 non-text contrast", () {
     test("H8: borderLight on white and borderDark on the dark surface", () {
-      // Assert — #8B7FD6 on white ≈ 3.4:1 (was #C4B5FD at 1.6:1).
+      // Assert — #C2558A on white ≈ 4.6:1 (was #C4B5FD at 1.6:1).
       expect(
         _contrastRatio(AppColors.borderLight, AppColors.surfaceLight),
         greaterThanOrEqualTo(3.0),
       );
-      // Assert — #8A94A6 on #1F2937 ≈ 4.8:1 (was #475569 at 1.9:1).
+      // Assert — #C9A9C0 on #342844 ≈ 6.47:1; the dark surface ladder
+      // separates cards from the #171020 scaffold at ≈ 1.36:1.
       expect(
         _contrastRatio(AppColors.borderDark, AppColors.surfaceDark),
         greaterThanOrEqualTo(3.0),
