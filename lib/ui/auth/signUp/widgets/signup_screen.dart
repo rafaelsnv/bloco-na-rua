@@ -281,18 +281,18 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                   label: l10n.signupSubmitButton,
                                   isLoading: true,
                                   isFullWidth: true,
-                                  variant: AppButtonVariant.accent,
-                                );
-                              }
+                                   variant: AppButtonVariant.primary,
+                                 );
+                               }
 
-                              return AppButton(
-                                label: l10n.signupSubmitButton,
+                               return AppButton(
+                                 label: l10n.signupSubmitButton,
                                 onPressed: _submit,
                                 isFullWidth: true,
-                                variant: AppButtonVariant.accent,
-                              );
-                            },
-                          ),
+                                 variant: AppButtonVariant.primary,
+                               );
+                             },
+                           ),
                         ],
                       ),
                     ),
