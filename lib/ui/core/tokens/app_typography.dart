@@ -5,48 +5,48 @@ import "package:google_fonts/google_fonts.dart";
 class AppTypography {
   AppTypography._();
 
-  /// Sora w700, 57px, lineHeight 64/57, letterSpacing -0.25
-  static TextStyle get displayLarge => GoogleFonts.sora(
+  /// Bricolage Grotesque w700, 57px, lineHeight 64/57, letterSpacing -0.25
+  static TextStyle get displayLarge => GoogleFonts.bricolageGrotesque(
     fontSize: 57,
     fontWeight: FontWeight.w700,
     letterSpacing: -0.25,
     height: 64 / 57,
   );
 
-  /// Sora w600, 45px, lineHeight 52/45, letterSpacing 0
-  static TextStyle get displayMedium => GoogleFonts.sora(
+  /// Bricolage Grotesque w600, 45px, lineHeight 52/45, letterSpacing 0
+  static TextStyle get displayMedium => GoogleFonts.bricolageGrotesque(
     fontSize: 45,
     fontWeight: FontWeight.w600,
     letterSpacing: 0,
     height: 52 / 45,
   );
 
-  /// Sora w600, 36px, lineHeight 44/36, letterSpacing 0
-  static TextStyle get displaySmall => GoogleFonts.sora(
+  /// Bricolage Grotesque w600, 36px, lineHeight 44/36, letterSpacing 0
+  static TextStyle get displaySmall => GoogleFonts.bricolageGrotesque(
     fontSize: 36,
     fontWeight: FontWeight.w600,
     letterSpacing: 0,
     height: 44 / 36,
   );
 
-  /// Sora w600, 32px, lineHeight 40/32, letterSpacing 0
-  static TextStyle get headlineLarge => GoogleFonts.sora(
+  /// Bricolage Grotesque w600, 32px, lineHeight 40/32, letterSpacing 0
+  static TextStyle get headlineLarge => GoogleFonts.bricolageGrotesque(
     fontSize: 32,
     fontWeight: FontWeight.w600,
     letterSpacing: 0,
     height: 40 / 32,
   );
 
-  /// Sora w500, 28px, lineHeight 36/28, letterSpacing 0
-  static TextStyle get headlineMedium => GoogleFonts.sora(
+  /// Bricolage Grotesque w500, 28px, lineHeight 36/28, letterSpacing 0
+  static TextStyle get headlineMedium => GoogleFonts.bricolageGrotesque(
     fontSize: 28,
     fontWeight: FontWeight.w500,
     letterSpacing: 0,
     height: 36 / 28,
   );
 
-  /// Sora w500, 24px, lineHeight 32/24, letterSpacing 0
-  static TextStyle get headlineSmall => GoogleFonts.sora(
+  /// Bricolage Grotesque w500, 24px, lineHeight 32/24, letterSpacing 0
+  static TextStyle get headlineSmall => GoogleFonts.bricolageGrotesque(
     fontSize: 24,
     fontWeight: FontWeight.w500,
     letterSpacing: 0,
@@ -117,11 +117,11 @@ class AppTypography {
     height: 16 / 12,
   );
 
-  /// DM Sans w500, 11px, lineHeight 16/11, letterSpacing 0.5
+  /// DM Sans w500, 12px, lineHeight 16/12, letterSpacing 0.5
   static TextStyle get labelSmall => GoogleFonts.dmSans(
-    fontSize: 11,
+    fontSize: 12,
     fontWeight: FontWeight.w500,
     letterSpacing: 0.5,
-    height: 16 / 11,
+    height: 16 / 12,
   );
 }

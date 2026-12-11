@@ -1,4 +1,5 @@
-// Design system color tokens for Bloco na Rua — Fireworks on Velvet theme.
+// Design system color tokens for Bloco na Rua — Gelatina theme
+// (soft candy pastels: fuchsia + mint + amber over soft rose/plum surfaces).
 // Single source of truth for all color constants.
 
 import "package:flutter/material.dart";
@@ -6,40 +7,53 @@ import "package:flutter/material.dart";
 class AppColors {
   AppColors._();
 
-  // Group 1 — Primary (Violet)
-  static const Color primary = Color(0xFF7C3AED);
-  static const Color primaryLight = Color(0xFFA78BFA);
-  static const Color primaryDark = Color(0xFF5B21B6);
+  // Group 1 — Primary (Fuchsia)
+  static const Color primary = Color(0xFFC026D3);
+  static const Color primaryLight = Color(0xFFF0ABFC);
+  static const Color primaryDark = Color(0xFF86198F);
 
-  // Group 2 — Secondary (Magenta)
-  static const Color secondary = Color(0xFFE11D74);
-  static const Color secondaryLight = Color(0xFFFF3D81);
-  static const Color secondaryDark = Color(0xFF831843);
-  // ponytail: very light pink wash for container surface in light mode;
-  // dark wine text on this hits WCAG AA (~8.9:1) instead of the saturated
+  /// Very light fuchsia container for light mode. [inkFor] on this fill
+  /// already resolves to dark ink, but [primaryContainerInkLight] pins the
+  /// deep #A21CAF brand ink (~5.4:1 on #FAE8FF) instead of near-black.
+  static const Color primaryContainerLight = Color(0xFFFAE8FF);
+
+  /// Deep fuchsia ink (on-container) color for [primaryContainerLight] — #A21CAF.
+  static const Color primaryContainerInkLight = Color(0xFFA21CAF);
+
+  // Group 2 — Secondary (Mint)
+  static const Color secondary = Color(0xFF0F766E);
+  static const Color secondaryLight = Color(0xFF2DD4BF);
+  static const Color secondaryDark = Color(0xFF115E59);
+  // ponytail: very light mint wash for container surface in light mode;
+  // deep teal text on this hits WCAG AA (~8.9:1) instead of the saturated
   // secondaryLight (~2.9:1) the previous default would have.
-  static const Color secondaryContainerLight = Color(0xFFFDF2F8);
-  // ponytail: the dark container is a muted maroon (~15% of the hue over the
+  static const Color secondaryContainerLight = Color(0xFFCCFBF1);
+  // ponytail: the dark container is a muted deep teal (~15% of the hue over the
   // dark surface), NOT the saturated secondaryDark — the saturated base made
   // the invite-code card the loudest block on screen in dark mode.
-  static const Color secondaryContainerDark = Color(0xFF3B1220);
+  static const Color secondaryContainerDark = Color(0xFF134E4A);
 
-  /// Ink (on-container) color for [secondaryContainerDark].
-  static const Color secondaryContainerInkDark = Color(0xFFFBCFE8);
+  /// Ink (on-container) color for [secondaryContainerDark] — #99F6E4.
+  static const Color secondaryContainerInkDark = Color(0xFF99F6E4);
 
-  // Group 3 — Accent / CTA (Gold)
-  static const Color accent = Color(0xFFD97706);
-  static const Color accentLight = Color(0xFFFBBF24);
-  static const Color accentDark = Color(0xFF7C2D12);
+  // Group 3 — Accent / CTA (Cherry)
+  // H9: white ink on this rose-600 fill clears WCAG AA (~4.7:1);
+  // the near-white ink (#FBF5F9) hits #FBF5F9 on #E11D48 ≈ 4.39:1.
+  static const Color accent = Color(0xFFE11D48);
+  static const Color accentLight = Color(0xFFE11D48);
+  static const Color accentDark = Color(0xFF881337);
 
-  // Group 4 — Tertiary (Cyan)
-  static const Color tertiary = Color(0xFF0E7490);
-  static const Color tertiaryLight = Color(0xFF6DDBC8);
-  static const Color tertiaryDark = Color(0xFF164E63);
-  static const Color tertiaryContainerLight = Color(0xFFCFFAFE);
+  // Group 4 — Tertiary (Amber)
+  static const Color tertiary = Color(0xFFB45309);
+  static const Color tertiaryLight = Color(0xFFFCD34D);
+  static const Color tertiaryDark = Color(0xFF78350F);
+  static const Color tertiaryContainerLight = Color(0xFFFEF3C7);
 
-  /// Muted teal container for dark mode — see [secondaryContainerDark].
-  static const Color tertiaryContainerDark = Color(0xFF0E3540);
+  /// Muted amber container for dark mode — see [secondaryContainerDark].
+  static const Color tertiaryContainerDark = Color(0xFF451A03);
+
+  /// Ink (on-container) color for [tertiaryContainerDark] — #FDE68A.
+  static const Color tertiaryContainerInkDark = Color(0xFFFDE68A);
 
   // Group 5 — Semantic
   static const Color success = Color(0xFF16A34A);
@@ -83,41 +97,51 @@ class AppColors {
   /// Scrim color for modal barriers — opaque black.
   static const Color scrim = Color(0xFF000000);
 
-  // Group 6 — Surface Light (Stone anchor + Violet tonal ladder)
-  static const Color backgroundLight = Color(0xFFFAFAF9);
+  // Group 6 — Surface Light (soft rose tonal ladder)
+  static const Color backgroundLight = Color(0xFFFCF4F8);
   static const Color surfaceLight = Color(0xFFFFFFFF);
-  static const Color surfaceVariantLight = Color(0xFFF6F4FC);
-  static const Color surfaceContainerLight = Color(0xFFF5F3FF);
-  static const Color surfaceContainerHighLight = Color(0xFFEDE9FE);
-  static const Color surfaceContainerHighestLight = Color(0xFFDDD6FE);
-  static const Color surfaceNeutralLight = Color(0xFFF0EFED);
-  // H8: darkened to ~3.4:1 non-text contrast on white (was #C4B5FD at 1.6:1).
-  static const Color borderLight = Color(0xFF8B7FD6);
+  static const Color surfaceVariantLight = Color(0xFFF9EAF1);
+  static const Color surfaceContainerLight = Color(0xFFF9EBF2);
+  static const Color surfaceContainerHighLight = Color(0xFFF4DCE7);
+  static const Color surfaceContainerHighestLight = Color(0xFFECCFDD);
+  static const Color surfaceNeutralLight = Color(0xFFF5EEF2);
+  // H8: 4.23:1 non-text contrast on white.
+  static const Color borderLight = Color(0xFFC2558A);
 
-  // Group 7 — Surface Dark (Slate-based)
-  static const Color backgroundDark = Color(0xFF111827);
-  static const Color surfaceDark = Color(0xFF1F2937);
-  static const Color surfaceVariantDark = Color(0xFF2D3042);
-  static const Color surfaceContainerDark = Color(0xFF374151);
-  static const Color surfaceContainerHighDark = Color(0xFF3F4657);
-  static const Color surfaceContainerHighestDark = Color(0xFF4B5563);
-  // H8: lightened to ~4.8:1 non-text contrast on the dark surface #1F2937
-  // (was #475569 at 1.9:1).
-  static const Color borderDark = Color(0xFF8A94A6);
+  // Group 7 — Surface Dark (deep plum)
+  // WCAG relative-luminance checks (Revision L): surface/background
+  // #342844 vs #171020 = 1.36:1, keeping a dark theme with clearly visible
+  // card separation. The container ladder climbs from surfaceDark with
+  // similar perceptual steps (same plum hue family, luminance ascending) and
+  // stays below #524063 so no lavender-mid-tone surfaces appear.
+  static const Color backgroundDark = Color(0xFF171020);
+  static const Color surfaceDark = Color(0xFF342844);
+  static const Color surfaceVariantDark = Color(0xFF3C2E4A);
+  static const Color surfaceContainerDark = Color(0xFF433452);
+  static const Color surfaceContainerHighDark = Color(0xFF4A3959);
+  static const Color surfaceContainerHighestDark = Color(0xFF524063);
+  // H8: 6.47:1 non-text contrast on the dark surface #342844.
+  static const Color borderDark = Color(0xFFC9A9C0);
 
   // Group 8 — Text Light
-  static const Color textPrimary = Color(0xFF1C1917);
-  static const Color textSecondary = Color(0xFF57534E);
-  static const Color textTertiary = Color(0xFF78716C);
-  static const Color textDisabled = Color(0xFFA8A29E);
+  // #231620 on the soft rose #FCF4F8 background ≈ 15:1.
+  static const Color textPrimary = Color(0xFF231620);
+  static const Color textSecondary = Color(0xFF5C4A55);
+  static const Color textTertiary = Color(0xFF7A6570);
+  static const Color textDisabled = Color(0xFFAC9AA4);
   static const Color textOnPrimary = Color(0xFFFFFFFF);
 
   // Group 9 — Text Dark
-  static const Color textPrimaryDark = Color(0xFFFAFAF9);
-  static const Color textSecondaryDark = Color(0xFFCBD5E1);
-  static const Color textTertiaryDark = Color(0xFF94A3B8);
-  static const Color textDisabledDark = Color(0xFF64748B);
-  static const Color textOnPrimaryDark = Color(0xFF2E1065);
+  // On surfaceDark #342844 (Revision L): primary = 12.74:1, secondary = 8.72:1,
+  // tertiary = 4.63:1, disabled = 2.80:1 (intentionally muted). The darker
+  // surface improves every ink ratio while preserving the requested dark plum
+  // separation from #171020; every requested text floor remains satisfied.
+  static const Color textPrimaryDark = Color(0xFFFBF5F9);
+  static const Color textSecondaryDark = Color(0xFFDCC9D6);
+  static const Color textTertiaryDark = Color(0xFFA88FA0);
+  static const Color textDisabledDark = Color(0xFF806B79);
+  // Ink on the dark-mode primary fill #F0ABFC ≈ 5.7:1.
+  static const Color textOnPrimaryDark = Color(0xFF701A75);
 
   /// Luminance above which a fill gets dark ink instead of light ink.
   /// Single source of truth for the "readable foreground on a fill" rule.

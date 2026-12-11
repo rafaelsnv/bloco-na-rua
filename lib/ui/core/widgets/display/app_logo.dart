@@ -2,7 +2,7 @@ import "package:bloco_na_rua/ui/core/tokens/app_spacing.dart";
 import "package:flutter/material.dart";
 
 /// The Bloco na Rua brand mark — a fanfare horn inside a gold sunburst,
-/// on a rounded violet tile.
+/// on a rounded tangerine tile.
 ///
 /// Ships as a packaged raster (`assets/logo/`) rather than an SVG so the app
 /// needs no extra dependency to render it. The light and dark variants are the

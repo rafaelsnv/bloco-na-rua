@@ -10,7 +10,6 @@ import "package:bloco_na_rua/l10n/app_localizations.dart";
 import "package:bloco_na_rua/routing/routes.dart";
 import "package:bloco_na_rua/ui/auth/login/widgets/login_screen.dart";
 import "package:bloco_na_rua/ui/auth/signUp/widgets/signup_screen.dart";
-import "package:bloco_na_rua/ui/auth/verifyEmail/widgets/verify_email_screen.dart";
 import "package:bloco_na_rua/ui/carnivalBlock/addMember/cubit/add_member_cubit.dart";
 import "package:bloco_na_rua/ui/carnivalBlock/addMember/widgets/add_member_screen.dart";
 import "package:bloco_na_rua/ui/carnivalBlock/blockDetails/cubit/block_details_cubit.dart";
@@ -128,13 +127,6 @@ GoRouter router(
       builder: (context, state) => const SignUpScreen(),
     ),
     GoRoute(
-      path: Routes.verifyEmail,
-      builder: (context, state) {
-        final email = state.uri.queryParameters["email"] ?? "";
-        return VerifyEmailScreen(email: email);
-      },
-    ),
-    GoRoute(
       path: Routes.onboarding,
       builder: (context, state) => const OnboardingWrapper(),
     ),
@@ -197,9 +189,11 @@ GoRouter router(
               pageBuilder: (context, state) => _buildPageWithSlideTransition(
                 context: context,
                 state: state,
-                child: BlocProvider(
-                  create: (context) =>
-                      context.read<ProfileCubit>()..loadProfile(),
+                child: BlocProvider<ProfileCubit>.value(
+                  // .value (not create): ProfileCubit is an app-scoped
+                  // singleton; a create-based BlocProvider would close it on
+                  // dispose, breaking the next visit to /profile.
+                  value: context.read<ProfileCubit>()..loadProfile(),
                   child: const ProfileScreen(),
                 ),
               ),

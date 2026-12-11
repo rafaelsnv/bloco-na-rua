@@ -857,7 +857,7 @@ void main() {
   // =========================================================================
   group("H9 — the accent button's label ink passes WCAG AA", () {
     testWidgets(
-      "H9: the enabled accent label is near-black on the orange fill",
+      "H9: the enabled accent label is near-white on the darkened fill",
       (tester) async {
         // Arrange / Act
         await tester.pumpWidget(
@@ -872,19 +872,20 @@ void main() {
           ),
         );
 
-        // Assert — the ink is the near-black token, not white.
+        // Assert — the ink is the pure-white `textOnPrimary` token (near-white
+        // #FBF5F9 only reaches ≈4.37:1 on cherry and misses AA).
         final ink = _labelInk(tester, "Entrar");
-        expect(ink, AppColors.textPrimary);
+        expect(ink, AppColors.textOnPrimary);
 
-        // Assert — the label (16–18px, so AA needs 4.5:1) clears the bar.
-        // #1C1917 on #D97706 ≈ 5.44:1. The old white ink was #FFFFFF on
-        // #D97706 ≈ 3.19:1 — a AA failure on the primary CTA.
+        // Assert — WCAG relative-luminance contrast of the white ink on the
+        // cherry accent fill: #FFFFFF on #E11D48 ≈ 4.70:1.
         final ratio = _contrastRatio(ink, AppColors.accent);
         expect(ratio, greaterThanOrEqualTo(4.5));
+        expect(ratio, closeTo(4.70, 0.01));
       },
     );
 
-    testWidgets("H9: the enabled accent label is near-black in dark mode too", (
+    testWidgets("H9: the enabled accent label is near-white in dark mode too", (
       tester,
     ) async {
       // Arrange / Act
@@ -901,14 +902,13 @@ void main() {
         ),
       );
 
-      // Assert — same near-black ink on the lighter dark-mode fill.
-      // #1C1917 on #FBBF24 ≈ 9.53:1.
+      // Assert — same pure-white `textOnPrimary` ink on the cherry dark-mode
+      // fill: #FFFFFF on #E11D48 ≈ 4.70:1.
       final ink = _labelInk(tester, "Entrar");
-      expect(ink, AppColors.textPrimary);
-      expect(
-        _contrastRatio(ink, AppColors.accentLight),
-        greaterThanOrEqualTo(4.5),
-      );
+      expect(ink, AppColors.textOnPrimary);
+      final ratio = _contrastRatio(ink, AppColors.accentLight);
+      expect(ratio, greaterThanOrEqualTo(4.5));
+      expect(ratio, closeTo(4.70, 0.01));
     });
   });
 
@@ -1176,12 +1176,13 @@ void main() {
   // =========================================================================
   group("H8 — outline tokens meet 3:1 non-text contrast", () {
     test("H8: borderLight on white and borderDark on the dark surface", () {
-      // Assert — #8B7FD6 on white ≈ 3.4:1 (was #C4B5FD at 1.6:1).
+      // Assert — #C2558A on white ≈ 4.6:1 (was #C4B5FD at 1.6:1).
       expect(
         _contrastRatio(AppColors.borderLight, AppColors.surfaceLight),
         greaterThanOrEqualTo(3.0),
       );
-      // Assert — #8A94A6 on #1F2937 ≈ 4.8:1 (was #475569 at 1.9:1).
+      // Assert — #C9A9C0 on #342844 ≈ 6.47:1; the dark surface ladder
+      // separates cards from the #171020 scaffold at ≈ 1.36:1.
       expect(
         _contrastRatio(AppColors.borderDark, AppColors.surfaceDark),
         greaterThanOrEqualTo(3.0),

@@ -2,6 +2,7 @@ import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:go_router/go_router.dart";
 
+import "package:bloco_na_rua/core/api_error.dart";
 import "package:bloco_na_rua/core/errors/user_message.dart";
 import "package:bloco_na_rua/l10n/app_localizations.dart";
 import "package:bloco_na_rua/routing/routes.dart";
@@ -101,14 +102,29 @@ class _LoginScreenState extends State<LoginScreen> {
 
   Future<void> _handleForgotPassword(BuildContext context) async {
     final l10n = AppLocalizations.of(context)!;
-    final email = _email.text.trim();
-    if (email.isEmpty) {
-      AppSnackbar.error(context, message: l10n.loginEmailRequired);
-      return;
-    }
+    var email = _email.text.trim();
     if (!_isValidEmail(email)) {
-      AppSnackbar.error(context, message: l10n.loginEmailInvalid);
-      return;
+      final promptedEmail = await AppDialog.prompt(
+        context,
+        title: l10n.loginRecoveryEmailTitle,
+        message: l10n.loginRecoveryEmailMessage,
+        initialValue: email,
+        label: l10n.loginEmailLabel,
+        confirmLabel: l10n.loginSendButton,
+        cancelLabel: l10n.loginCancel,
+        validator: (value) => _emailValidator(value, l10n),
+      );
+      if (!context.mounted || promptedEmail == null) return;
+      email = promptedEmail.trim();
+      if (!_isValidEmail(email)) {
+        AppSnackbar.error(
+          context,
+          message: email.isEmpty
+              ? l10n.loginEmailRequired
+              : l10n.loginEmailInvalid,
+        );
+        return;
+      }
     }
 
     final confirmed = await AppDialog.confirm(
@@ -132,10 +148,11 @@ class _LoginScreenState extends State<LoginScreen> {
     return BlocListener<AuthCubit, AuthState>(
       listener: (context, state) {
         if (state is AuthFailure) {
-          AppSnackbar.error(
-            context,
-            message: extractUserMessage(state.error, context),
-          );
+          final message = state.error is ApiError &&
+                  (state.error! as ApiError).statusCode == 401
+              ? l10n.loginInvalidCredentials
+              : extractUserMessage(state.error, context);
+          AppSnackbar.error(context, message: message);
         } else if (state is AuthAuthenticated) {
           context.go(Routes.home);
         } else if (state is AuthSuccess) {
@@ -252,19 +269,37 @@ class _LoginScreenState extends State<LoginScreen> {
                                   label: l10n.loginEnterButton,
                                   isLoading: true,
                                   isFullWidth: true,
-                                  variant: AppButtonVariant.accent,
-                                );
-                              }
+                                   variant: AppButtonVariant.primary,
+                                 );
+                               }
 
-                              return AppButton(
+                               return AppButton(
                                 label: l10n.loginEnterButton,
                                 onPressed: _submit,
                                 isFullWidth: true,
-                                variant: AppButtonVariant.accent,
+                                variant: AppButtonVariant.primary,
                               );
                             },
                           ),
                         ],
+                      ),
+                    ),
+                  ),
+
+                  const SizedBox(height: Spacing.space_md),
+
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: Spacing.space_sm),
+                    child: BlocBuilder<AuthCubit, AuthState>(
+                      builder: (context, state) => AppButton(
+                        label: l10n.loginGoogleButton,
+                        icon: Image.asset('assets/g-logo.png', width: 24),
+                        onPressed: state is AuthLoading
+                            ? null
+                            : () => context.read<AuthCubit>().googleSignIn(),
+                        isLoading: state is AuthLoading,
+                        isFullWidth: true,
+                        variant: AppButtonVariant.secondary,
                       ),
                     ),
                   ),
@@ -278,7 +313,6 @@ class _LoginScreenState extends State<LoginScreen> {
                       l10n.loginForgotPassword,
                       style: AppTypography.bodyLarge.copyWith(
                         color: colors.primary,
-                        decoration: TextDecoration.underline,
                       ),
                     ),
                   ),
@@ -292,7 +326,6 @@ class _LoginScreenState extends State<LoginScreen> {
                       l10n.loginRegisterLink,
                       style: AppTypography.bodyLarge.copyWith(
                         color: colors.primary,
-                        decoration: TextDecoration.underline,
                       ),
                     ),
                   ),

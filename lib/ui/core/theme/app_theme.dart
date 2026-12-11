@@ -24,6 +24,9 @@ class AppTheme {
       visualDensity: VisualDensity.adaptivePlatformDensity,
       hoverColor: AppColors.tint(lightColorScheme.primary),
       focusColor: AppColors.tint(lightColorScheme.primary, 0.12),
+      // L3: subtle press ripples derived from the scheme primary.
+      splashColor: AppColors.tint(lightColorScheme.primary, 0.10),
+      highlightColor: AppColors.tint(lightColorScheme.primary, 0.06),
       appBarTheme: AppBarTheme(
         // D1: unified flat-surface app bar in both brightnesses, separated
         // from the content by a hairline instead of a filled brand block.
@@ -71,9 +74,27 @@ class AppTheme {
           ),
         ),
       ),
+      // M1: filled-elevation button, mirroring the other button themes.
+      elevatedButtonTheme: ElevatedButtonThemeData(
+        style: ElevatedButton.styleFrom(
+          backgroundColor: lightColorScheme.surfaceContainerHigh,
+          foregroundColor: AppColors.inkFor(
+            lightColorScheme.surfaceContainerHigh,
+          ),
+          disabledBackgroundColor: lightColorScheme.surfaceContainerHigh,
+          disabledForegroundColor: AppColors.inkFor(
+            lightColorScheme.surfaceContainerHigh,
+          ).withValues(alpha: 0.38),
+          shape: RoundedRectangleBorder(borderRadius: Radii.button),
+          padding: const EdgeInsets.symmetric(
+            horizontal: Spacing.space_md,
+            vertical: Spacing.space_sm,
+          ),
+        ),
+      ),
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
-          // D5: violet ink + border; magenta is reserved for decorative fills.
+          // D5: tangerine ink + border; confetti pink is reserved for decorative fills.
           foregroundColor: lightColorScheme.primary,
           side: BorderSide(
             color: lightColorScheme.primary,
@@ -99,18 +120,23 @@ class AppTheme {
         ),
       ),
       chipTheme: ChipThemeData(
-        labelStyle: AppTypography.labelMedium.copyWith(
-          color: lightColorScheme.onSurface,
-        ),
+        // H2: selected chips sit on the secondary fill, so the label ink is
+        // derived from that fill via inkFor for both states (AA in both modes).
+        labelStyle: WidgetStateTextStyle.resolveWith((states) {
+          final ink = states.contains(WidgetState.selected)
+              ? AppColors.inkFor(lightColorScheme.secondary)
+              : lightColorScheme.onSurface;
+          return AppTypography.labelMedium.copyWith(color: ink);
+        }),
         padding: EdgeInsets.symmetric(
           horizontal: Spacing.space_xs,
           vertical: Spacing.space_4xs,
         ),
         shape: RoundedRectangleBorder(borderRadius: Radii.chip),
-        selectedColor: AppColors.primary,
+        selectedColor: lightColorScheme.secondary,
         backgroundColor: Colors.transparent,
-        checkmarkColor: lightColorScheme.onPrimary,
-        secondarySelectedColor: AppColors.primary,
+        checkmarkColor: AppColors.inkFor(lightColorScheme.secondary),
+        secondarySelectedColor: lightColorScheme.secondary,
         side: BorderSide(color: Colors.transparent),
       ),
       progressIndicatorTheme: ProgressIndicatorThemeData(
@@ -131,9 +157,15 @@ class AppTheme {
         shape: RoundedRectangleBorder(borderRadius: Radii.button),
       ),
       inputDecorationTheme: InputDecorationTheme(
-        floatingLabelStyle: TextStyle(color: AppColors.primary),
+        // M3: floating label takes the scheme primary; the fill is the scheme
+        // surface so the primary clears 4.5:1 on it in light mode.
+        floatingLabelStyle: TextStyle(color: lightColorScheme.primary),
+        labelStyle: TextStyle(color: lightColorScheme.onSurfaceVariant),
+        hintStyle: TextStyle(color: lightColorScheme.onSurfaceVariant),
+        helperStyle: TextStyle(color: lightColorScheme.onSurfaceVariant),
+        errorStyle: TextStyle(color: lightColorScheme.error),
         filled: true,
-        fillColor: lightColorScheme.surfaceContainerHighest,
+        fillColor: lightColorScheme.surface,
         border: OutlineInputBorder(
           borderRadius: Radii.input,
           borderSide: BorderSide(color: lightColorScheme.outline),
@@ -146,12 +178,29 @@ class AppTheme {
           borderRadius: Radii.input,
           borderSide: BorderSide(color: lightColorScheme.error, width: 2),
         ),
+        focusedErrorBorder: OutlineInputBorder(
+          borderRadius: Radii.input,
+          borderSide: BorderSide(color: lightColorScheme.error, width: 2),
+        ),
+        disabledBorder: OutlineInputBorder(
+          borderRadius: Radii.input,
+          borderSide: BorderSide(color: lightColorScheme.outline),
+        ),
         contentPadding: const EdgeInsets.symmetric(
           horizontal: Spacing.space_md,
           vertical: Spacing.space_sm,
         ),
       ),
       iconTheme: IconThemeData(color: lightColorScheme.onSurfaceVariant),
+      // M2: token-derived icon button ink, matching the shared button themes.
+      iconButtonTheme: IconButtonThemeData(
+        style: IconButton.styleFrom(
+          foregroundColor: lightColorScheme.onSurfaceVariant,
+          disabledForegroundColor: AppColors.inkFor(
+            lightColorScheme.surfaceContainerHigh,
+          ).withValues(alpha: 0.38),
+        ),
+      ),
       dividerTheme: DividerThemeData(
         color: lightColorScheme.outline,
         thickness: 1,
@@ -163,23 +212,26 @@ class AppTheme {
               ? lightColorScheme.primary
               : lightColorScheme.surfaceContainerHighest,
         ),
+        // M4: thumb derives from the scheme (onPrimary on the selected track).
+        thumbColor: WidgetStateProperty.resolveWith(
+          (states) => states.contains(WidgetState.selected)
+              ? lightColorScheme.onPrimary
+              : lightColorScheme.outline,
+        ),
+        overlayColor: WidgetStateProperty.resolveWith(
+          (states) => AppColors.tint(lightColorScheme.primary, 0.12),
+        ),
       ),
       navigationBarTheme: NavigationBarThemeData(
         // L16: the bottom nav surface is owned by the theme.
         backgroundColor: lightColorScheme.surface,
+        // M6: typography comes from the token vocabulary, only the state color
+        // is merged in.
         labelTextStyle: WidgetStateProperty.resolveWith((states) {
-          if (states.contains(WidgetState.selected)) {
-            return TextStyle(
-              fontSize: 12,
-              fontWeight: FontWeight.w600,
-              color: lightColorScheme.primary,
-            );
-          }
-          return TextStyle(
-            fontSize: 12,
-            fontWeight: FontWeight.w500,
-            color: lightColorScheme.onSurfaceVariant,
-          );
+          final color = states.contains(WidgetState.selected)
+              ? lightColorScheme.primary
+              : lightColorScheme.onSurfaceVariant;
+          return AppTypography.labelMedium.copyWith(color: color);
         }),
       ),
       dialogTheme: DialogThemeData(
@@ -244,13 +296,6 @@ class AppTheme {
         cursorColor: lightColorScheme.primary,
         selectionHandleColor: lightColorScheme.primary,
       ),
-      bottomNavigationBarTheme: BottomNavigationBarThemeData(
-        backgroundColor: lightColorScheme.surface,
-        selectedItemColor: lightColorScheme.primary,
-        unselectedItemColor: lightColorScheme.onSurfaceVariant,
-        type: BottomNavigationBarType.fixed,
-        elevation: AppElevation.none.value,
-      ),
       floatingActionButtonTheme: FloatingActionButtonThemeData(
         backgroundColor: lightColorScheme.primary,
         foregroundColor: lightColorScheme.onPrimary,
@@ -283,6 +328,9 @@ class AppTheme {
       visualDensity: VisualDensity.adaptivePlatformDensity,
       hoverColor: AppColors.tint(darkColorScheme.primary),
       focusColor: AppColors.tint(darkColorScheme.primary, 0.12),
+      // L3: subtle press ripples derived from the scheme primary.
+      splashColor: AppColors.tint(darkColorScheme.primary, 0.10),
+      highlightColor: AppColors.tint(darkColorScheme.primary, 0.06),
       appBarTheme: AppBarTheme(
         // D1: flat surface + hairline, matching the light theme.
         backgroundColor: darkColorScheme.surface,
@@ -327,9 +375,27 @@ class AppTheme {
           ),
         ),
       ),
+      // M1: filled-elevation button, mirroring the other button themes.
+      elevatedButtonTheme: ElevatedButtonThemeData(
+        style: ElevatedButton.styleFrom(
+          backgroundColor: darkColorScheme.surfaceContainerHigh,
+          foregroundColor: AppColors.inkFor(
+            darkColorScheme.surfaceContainerHigh,
+          ),
+          disabledBackgroundColor: darkColorScheme.surfaceContainerHigh,
+          disabledForegroundColor: AppColors.inkFor(
+            darkColorScheme.surfaceContainerHigh,
+          ).withValues(alpha: 0.38),
+          shape: RoundedRectangleBorder(borderRadius: Radii.button),
+          padding: const EdgeInsets.symmetric(
+            horizontal: Spacing.space_md,
+            vertical: Spacing.space_sm,
+          ),
+        ),
+      ),
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
-          // D5: violet ink + border; magenta is reserved for decorative fills.
+          // D5: tangerine ink + border; confetti pink is reserved for decorative fills.
           foregroundColor: darkColorScheme.primary,
           side: BorderSide(
             color: darkColorScheme.primary,
@@ -355,18 +421,23 @@ class AppTheme {
         ),
       ),
       chipTheme: ChipThemeData(
-        labelStyle: AppTypography.labelMedium.copyWith(
-          color: darkColorScheme.onSurface,
-        ),
+        // H2: selected chips sit on the secondary fill, so the label ink is
+        // derived from that fill via inkFor for both states (AA in both modes).
+        labelStyle: WidgetStateTextStyle.resolveWith((states) {
+          final ink = states.contains(WidgetState.selected)
+              ? AppColors.inkFor(darkColorScheme.secondary)
+              : darkColorScheme.onSurface;
+          return AppTypography.labelMedium.copyWith(color: ink);
+        }),
         padding: EdgeInsets.symmetric(
           horizontal: Spacing.space_xs,
           vertical: Spacing.space_4xs,
         ),
         shape: RoundedRectangleBorder(borderRadius: Radii.chip),
-        selectedColor: AppColors.primaryLight,
+        selectedColor: darkColorScheme.secondary,
         backgroundColor: Colors.transparent,
-        checkmarkColor: darkColorScheme.onPrimary,
-        secondarySelectedColor: AppColors.primaryLight,
+        checkmarkColor: AppColors.inkFor(darkColorScheme.secondary),
+        secondarySelectedColor: darkColorScheme.secondary,
         side: BorderSide(color: Colors.transparent),
       ),
       progressIndicatorTheme: ProgressIndicatorThemeData(
@@ -387,9 +458,15 @@ class AppTheme {
         shape: RoundedRectangleBorder(borderRadius: Radii.button),
       ),
       inputDecorationTheme: InputDecorationTheme(
-        floatingLabelStyle: TextStyle(color: AppColors.textPrimaryDark),
+        // M3: floating label takes the scheme primary; the fill is the scheme
+        // surface so the primary clears 4.5:1 on it in dark mode.
+        floatingLabelStyle: TextStyle(color: darkColorScheme.primary),
+        labelStyle: TextStyle(color: darkColorScheme.onSurfaceVariant),
+        hintStyle: TextStyle(color: darkColorScheme.onSurfaceVariant),
+        helperStyle: TextStyle(color: darkColorScheme.onSurfaceVariant),
+        errorStyle: TextStyle(color: darkColorScheme.error),
         filled: true,
-        fillColor: darkColorScheme.surfaceContainerHighest,
+        fillColor: darkColorScheme.surface,
         border: OutlineInputBorder(
           borderRadius: Radii.input,
           borderSide: BorderSide(color: darkColorScheme.outline),
@@ -402,12 +479,29 @@ class AppTheme {
           borderRadius: Radii.input,
           borderSide: BorderSide(color: darkColorScheme.error, width: 2),
         ),
+        focusedErrorBorder: OutlineInputBorder(
+          borderRadius: Radii.input,
+          borderSide: BorderSide(color: darkColorScheme.error, width: 2),
+        ),
+        disabledBorder: OutlineInputBorder(
+          borderRadius: Radii.input,
+          borderSide: BorderSide(color: darkColorScheme.outline),
+        ),
         contentPadding: const EdgeInsets.symmetric(
           horizontal: Spacing.space_md,
           vertical: Spacing.space_sm,
         ),
       ),
       iconTheme: IconThemeData(color: darkColorScheme.onSurfaceVariant),
+      // M2: token-derived icon button ink, matching the shared button themes.
+      iconButtonTheme: IconButtonThemeData(
+        style: IconButton.styleFrom(
+          foregroundColor: darkColorScheme.onSurfaceVariant,
+          disabledForegroundColor: AppColors.inkFor(
+            darkColorScheme.surfaceContainerHigh,
+          ).withValues(alpha: 0.38),
+        ),
+      ),
       dividerTheme: DividerThemeData(
         color: darkColorScheme.outline,
         thickness: 1,
@@ -419,23 +513,26 @@ class AppTheme {
               ? darkColorScheme.primary
               : darkColorScheme.surfaceContainerHighest,
         ),
+        // M4: thumb derives from the scheme (onPrimary on the selected track).
+        thumbColor: WidgetStateProperty.resolveWith(
+          (states) => states.contains(WidgetState.selected)
+              ? darkColorScheme.onPrimary
+              : darkColorScheme.outline,
+        ),
+        overlayColor: WidgetStateProperty.resolveWith(
+          (states) => AppColors.tint(darkColorScheme.primary, 0.12),
+        ),
       ),
       navigationBarTheme: NavigationBarThemeData(
         // L16: the bottom nav surface is owned by the theme.
         backgroundColor: darkColorScheme.surface,
+        // M6: typography comes from the token vocabulary, only the state color
+        // is merged in.
         labelTextStyle: WidgetStateProperty.resolveWith((states) {
-          if (states.contains(WidgetState.selected)) {
-            return TextStyle(
-              fontSize: 12,
-              fontWeight: FontWeight.w600,
-              color: darkColorScheme.primary,
-            );
-          }
-          return TextStyle(
-            fontSize: 12,
-            fontWeight: FontWeight.w500,
-            color: darkColorScheme.onSurfaceVariant,
-          );
+          final color = states.contains(WidgetState.selected)
+              ? darkColorScheme.primary
+              : darkColorScheme.onSurfaceVariant;
+          return AppTypography.labelMedium.copyWith(color: color);
         }),
       ),
       dialogTheme: DialogThemeData(
@@ -499,13 +596,6 @@ class AppTheme {
         selectionColor: AppColors.tint(darkColorScheme.primary, 0.3),
         cursorColor: darkColorScheme.primary,
         selectionHandleColor: darkColorScheme.primary,
-      ),
-      bottomNavigationBarTheme: BottomNavigationBarThemeData(
-        backgroundColor: darkColorScheme.surface,
-        selectedItemColor: darkColorScheme.primary,
-        unselectedItemColor: darkColorScheme.onSurfaceVariant,
-        type: BottomNavigationBarType.fixed,
-        elevation: AppElevation.none.value,
       ),
       floatingActionButtonTheme: FloatingActionButtonThemeData(
         backgroundColor: darkColorScheme.primary,

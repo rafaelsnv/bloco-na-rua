@@ -1,5 +1,6 @@
 import "package:bloco_na_rua/ui/core/tokens/app_spacing.dart";
 import "package:bloco_na_rua/ui/core/widgets/buttons/app_button.dart";
+import "package:bloco_na_rua/ui/core/widgets/inputs/app_text_field.dart";
 import "package:flutter/material.dart";
 
 /// Static helper class for themed confirm and alert dialogs.
@@ -36,6 +37,37 @@ class AppDialog {
         confirmLabel: confirmLabel,
         cancelLabel: cancelLabel,
         isDestructive: isDestructive,
+      ),
+    );
+  }
+
+  /// Shows a text prompt dialog.
+  ///
+  /// Returns the submitted text, or `null` when cancelled or dismissed.
+  static Future<String?> prompt(
+    BuildContext context, {
+    required String title,
+    String? message,
+    String? initialValue,
+    String? hint,
+    String? label,
+    required String confirmLabel,
+    required String cancelLabel,
+    String? Function(String?)? validator,
+  }) {
+    final colorScheme = Theme.of(context).colorScheme;
+    return showDialog<String>(
+      context: context,
+      barrierColor: colorScheme.scrim.withValues(alpha: 0.54),
+      builder: (_) => _PromptDialogContent(
+        title: title,
+        message: message,
+        initialValue: initialValue,
+        hint: hint,
+        label: label,
+        confirmLabel: confirmLabel,
+        cancelLabel: cancelLabel,
+        validator: validator,
       ),
     );
   }
@@ -111,6 +143,108 @@ class _ConfirmDialogContent extends StatelessWidget {
               ? AppButtonVariant.error
               : AppButtonVariant.accent,
           onPressed: () => Navigator.of(context).pop(true),
+        ),
+      ],
+    );
+  }
+}
+
+class _PromptDialogContent extends StatefulWidget {
+  const _PromptDialogContent({
+    required this.title,
+    required this.message,
+    required this.initialValue,
+    required this.hint,
+    required this.label,
+    required this.confirmLabel,
+    required this.cancelLabel,
+    required this.validator,
+  });
+
+  final String title;
+  final String? message;
+  final String? initialValue;
+  final String? hint;
+  final String? label;
+  final String confirmLabel;
+  final String cancelLabel;
+  final String? Function(String?)? validator;
+
+  @override
+  State<_PromptDialogContent> createState() => _PromptDialogContentState();
+}
+
+class _PromptDialogContentState extends State<_PromptDialogContent> {
+  late final TextEditingController _controller;
+
+  /// Error painted under the field, from the caller's validator.
+  String? _errorText;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = TextEditingController(text: widget.initialValue);
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  void _onChanged(String value) {
+    // The error only appears once the value looks like an e-mail attempt,
+    // so a half-typed address does not shout at the user.
+    final looksLikeEmail = value.contains('@');
+    final error = looksLikeEmail ? widget.validator?.call(value) : null;
+    if (error != _errorText) setState(() => _errorText = error);
+  }
+
+  void _submit() {
+    // The value always comes back, valid or not: the caller decides what
+    // an invalid entry means.
+    Navigator.of(context).pop(_controller.text.trim());
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+    return AlertDialog(
+      backgroundColor: colorScheme.surface,
+      title: Text(widget.title, style: TextStyle(color: colorScheme.onSurface)),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          AppTextField(
+            key: const Key('app_text_field_prompt'),
+            label: widget.label,
+            hint: widget.hint,
+            controller: _controller,
+            keyboardType: TextInputType.emailAddress,
+            textInputAction: TextInputAction.done,
+            autofocus: true,
+            onChanged: _onChanged,
+            onSubmitted: (_) => _submit(),
+            errorText: _errorText,
+          ),
+          if (widget.message != null) ...[
+            const SizedBox(height: Spacing.space_sm),
+            Text(
+              widget.message!,
+              style: TextStyle(color: colorScheme.onSurfaceVariant),
+            ),
+          ],
+        ],
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(),
+          child: Text(widget.cancelLabel),
+        ),
+        AppButton(
+          label: widget.confirmLabel,
+          variant: AppButtonVariant.accent,
+          onPressed: _submit,
         ),
       ],
     );
